@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with personalized briefing interests and preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "selectedTopics": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "morningBriefEnabled": { "type": "boolean" },
+        "eveningBriefEnabled": { "type": "boolean" },
+        "breakingAlertsEnabled": { "type": "boolean" },
+        "briefingTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "selectedTopics"]
+    },
+    "SavedArticle": {
+      "title": "SavedArticle",
+      "description": "An article saved to the user's personal briefing vault",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "source": { "type": "string" },
+        "url": { "type": "string" },
+        "category": { "type": "string" },
+        "summary": { "type": "string" },
+        "whyRead": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "userId", "title", "source"]
+    },
+    "BriefingNotification": {
+      "title": "BriefingNotification",
+      "description": "In-app briefing notice or breaking intelligence alert",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "isBreaking": { "type": "boolean" },
+        "isRead": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "body"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profile and personalized interests configuration"
+    },
+    "/users/{userId}/saved_articles/{articleId}": {
+      "schema": { "$ref": "#/entities/SavedArticle" },
+      "description": "Subcollection of stories saved by the user"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/BriefingNotification" },
+      "description": "Subcollection of notifications for the user"
+    }
+  }
+}

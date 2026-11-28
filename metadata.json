@@ -1,0 +1,6 @@
+{
+  "name": "SignalBrief",
+  "description": "AI News Intelligence & Personal Briefing",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

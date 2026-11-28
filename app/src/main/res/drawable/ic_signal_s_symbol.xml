@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Signal waves radiating from the upper curve of S -->
+    <!-- Wave 1 (inner) -->
+    <path
+        android:pathData="M 66,42 A 15,15 0 0,1 76,54"
+        android:strokeColor="#FF7733"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Wave 2 (middle) -->
+    <path
+        android:pathData="M 71,36 A 23,23 0 0,1 84,54"
+        android:strokeColor="#FF5500"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Wave 3 (outer) -->
+    <path
+        android:pathData="M 76,30 A 31,31 0 0,1 92,54"
+        android:strokeColor="#FFB380"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Stylized Geometric 'S' in SignalOrange with high-contrast accent -->
+    <!-- Base bold S shape -->
+    <path
+        android:pathData="M 58,35
+                          C 58,35 44,35 39,39
+                          C 34,43 34,49 39,52
+                          C 43,55 57,56 61,60
+                          C 66,64 65,71 59,74
+                          C 52,77 36,76 34,69
+                          L 40,66
+                          C 42,70 51,72 56,70
+                          C 59,68 60,65 57,63
+                          C 53,60 40,58 36,54
+                          C 31,49 32,41 38,37
+                          C 44,33 58,33 60,34
+                          Z"
+        android:fillColor="#FF5500" />
+
+    <!-- Center signal pulse core dot in bright white/light orange -->
+    <path
+        android:pathData="M 52,53.5 m -3,0 a 3,3 0 1,0 6,0 a 3,3 0 1,0 -6,0"
+        android:fillColor="#FFFFFF" />
+
+</vector>
